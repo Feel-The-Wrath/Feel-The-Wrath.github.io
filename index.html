@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Feel The Wrath</title>
+        <meta name="description" content="A gritty arena shooter: 100+ weapons, live 1v1 PvP, private lobbies and 29 ranks to earn. $2.50 on Windows.">
+        <meta property="og:title" content="Feel The Wrath">
+        <meta property="og:description" content="A gritty arena shooter: 100+ weapons, live 1v1 PvP, private lobbies and 29 ranks to earn. $2.50 on Windows.">
+        <meta property="og:image" content="assets/og.jpg">
+        <meta name="theme-color" content="#0c0d0f">
+        <link rel="icon" href="assets/favicon.png">
+        <link rel="apple-touch-icon" href="assets/icon-180.png">
+        <style>
+            @font-face {
+                font-family: "FTW Serif";
+                font-weight: 500;
+                font-display: swap;
+                src: url(assets/ftw-serif-500.woff2) format("woff2")
+            }
+
+            @font-face {
+                font-family: "FTW Serif";
+                font-weight: 600;
+                font-display: swap;
+                src: url(assets/ftw-serif-600.woff2) format("woff2")
+            }
+
+            :root {
+                --pit: #0c0d0f;
+                --steel: #1b1d20;
+                --plate: #2a2c30;
+                --rim: #5a4128;
+                --copper: #e2a874;
+                --forge: #f08a1c;
+                --blood: #7a1016;
+                --bone: #efe6da;
+                --ash: #9a9da2
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            html {
+                background: var(--pit);
+                color: var(--bone);
+                font: 500 19px/1.6 "FTW Serif","Cormorant Garamond",Garamond,Georgia,serif;
+                font-variant-numeric: lining-nums
+            }
+
+            body {
+                margin: 0
+            }
+
+            a {
+                color: var(--copper);
+                text-underline-offset: 3px
+            }
+
+            a:hover {
+                color: #ffd9b0
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--forge);
+                outline-offset: 3px
+            }
+
+            .wrap {
+                width: min(1120px,100% - 40px);
+                margin: 0 auto
+            }
+
+            .title {
+                font-weight: 600;
+                font-size: clamp(34px,5vw,54px);
+                letter-spacing: .28em;
+                line-height: 1.1;
+                color: var(--copper);
+                margin: 0 0 6px;
+                text-shadow: 0 0 22px rgba(255,140,60,.22)
+            }
+
+            .rule {
+                height: 1.5px;
+                background: linear-gradient(90deg,var(--copper),rgba(226,168,116,0));
+                max-width: 420px;
+                margin: 14px 0 26px;
+                position: relative
+            }
+
+            .rule::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 50%;
+                width: 8px;
+                height: 8px;
+                background: var(--copper);
+                transform: translate(-2px,-50%) rotate(45deg)
+            }
+
+            /* riveted pill buttons, as in the game */
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                position: relative;
+                padding: 15px 46px;
+                border-radius: 999px;
+                text-decoration: none;
+                color: var(--bone);
+                font-weight: 600;
+                font-size: 21px;
+                letter-spacing: .14em;
+                background: linear-gradient(180deg,#2a2b2e 0%,#141517 55%,#0e0f11 100%);
+                box-shadow: 0 0 0 5px rgba(8,8,9,.95),0 0 0 6.5px #b8764a,0 0 18px 6px rgba(255,140,50,.18),0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+                transition: box-shadow .18s ease,color .18s ease,transform .12s ease
+            }
+
+            .pill::before,.pill::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #8c8f94;
+                transform: translateY(-50%)
+            }
+
+            .pill::before {
+                left: 20px
+            }
+
+            .pill::after {
+                right: 20px
+            }
+
+            .pill:hover,.pill:focus-visible {
+                color: #ffd9b0;
+                outline: none;
+                transform: translateY(-1px);
+                box-shadow: 0 0 0 5px rgba(8,8,9,.95),0 0 0 6.5px #e2a874,0 0 30px 8px rgba(255,140,50,.45),0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)
+            }
+
+            .pill.quiet {
+                font-size: 18px;
+                padding: 12px 36px;
+                box-shadow: 0 0 0 1.5px #5a4128,0 8px 16px rgba(0,0,0,.6)
+            }
+
+            .pill.quiet::before,.pill.quiet::after {
+                background: #55585d
+            }
+
+            .pill.quiet:hover,.pill.quiet:focus-visible {
+                box-shadow: 0 0 0 1.5px #e2a874,0 0 20px 4px rgba(255,140,50,.25)
+            }
+
+            footer {
+                border-top: 1px solid #23252a;
+                margin-top: 40px;
+                padding: 44px 0 56px;
+                color: var(--ash);
+                font-size: 16px
+            }
+
+            footer .cols {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 28px 54px
+            }
+
+            footer h4 {
+                margin: 0 0 4px;
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--copper);
+                letter-spacing: .08em
+            }
+
+            footer p {
+                margin: 0
+            }
+
+            footer .legal {
+                margin-top: 34px;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px 22px;
+                font-size: 15px
+            }
+
+            @media (prefers-reduced-motion:reduce) {
+                * {
+                    animation: none!important;
+                    transition: none!important
+                }
+            }
+
+            /* hero: the game's riveted frame */
+            .hero {
+                min-height: min(100vh,860px);
+                display: grid;
+                place-items: center;
+                padding: 26px;
+                position: relative;
+                overflow: hidden;
+                background: radial-gradient(60% 50% at 50% 42%,rgba(120,40,20,.16),transparent 70%),radial-gradient(90% 70% at 50% 100%,#17181b,var(--pit) 70%)
+            }
+
+            .frame {
+                position: absolute;
+                inset: 14px;
+                border-style: solid;
+                border-width: 30px 34px 28px 32px;
+                border-image: url(assets/frame.webp) 33 56 44 50 / 30px 34px 28px 32px stretch;
+                pointer-events: none;
+                filter: brightness(.92)
+            }
+
+            .hero-in {
+                position: relative;
+                text-align: center;
+                padding: 60px 20px 70px;
+                max-width: 760px
+            }
+
+            .hero-title {
+                width: min(560px,86vw);
+                height: auto;
+                display: block;
+                margin: 0 auto 8px;
+                mix-blend-mode: lighten;
+                -webkit-mask-image: radial-gradient(70% 72% at 50% 50%,#000 60%,transparent 100%);
+                mask-image: radial-gradient(70% 72% at 50% 50%,#000 60%,transparent 100%)
+            }
+
+            .hero h1 {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0)
+            }
+
+            .tag {
+                font-size: clamp(20px,2.4vw,25px);
+                line-height: 1.45;
+                color: #d9cdb6;
+                margin: 4px auto 38px;
+                max-width: 30ch
+            }
+
+            .ctas {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 26px;
+                justify-content: center
+            }
+
+            .meta {
+                margin-top: 30px;
+                font-size: 16px;
+                color: var(--ash)
+            }
+
+            .meta b {
+                color: var(--copper);
+                font-weight: 600
+            }
+
+            .embers {
+                position: absolute;
+                inset: 0;
+                pointer-events: none
+            }
+
+            .embers i {
+                position: absolute;
+                bottom: -8px;
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: #ffb35a;
+                box-shadow: 0 0 6px 2px rgba(255,140,40,.6);
+                opacity: 0;
+                animation: rise linear infinite
+            }
+
+            @keyframes rise {
+                0% {
+                    transform: translate(0,0);
+                    opacity: 0
+                }
+
+                12% {
+                    opacity: .9
+                }
+
+                100% {
+                    transform: translate(var(--dx),-70vh);
+                    opacity: 0
+                }
+            }
+
+            section {
+                padding: 96px 0 10px
+            }
+
+            .lede {
+                max-width: 62ch;
+                color: #d4c9b4;
+                margin: 0 0 34px
+            }
+
+            /* the loop: a real sequence */
+            .loop {
+                display: grid;
+                grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+                gap: 48px;
+                align-items: center
+            }
+
+            .steps {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                counter-reset: s
+            }
+
+            .steps li {
+                counter-increment: s;
+                display: grid;
+                grid-template-columns: 52px 1fr;
+                gap: 4px 16px;
+                padding: 16px 0;
+                border-bottom: 1px solid #26282c
+            }
+
+            .steps li::before {
+                content: counter(s);
+                grid-row: span 2;
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-weight: 600;
+                font-size: 21px;
+                color: var(--copper);
+                background: radial-gradient(circle at 35% 30%,#3b3d42,#16171a);
+                box-shadow: 0 0 0 1.5px #6d4a30,inset 0 1px 0 rgba(255,255,255,.1)
+            }
+
+            .steps b {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--bone);
+                letter-spacing: .03em
+            }
+
+            .steps span {
+                color: var(--ash);
+                font-size: 17px;
+                line-height: 1.5
+            }
+
+            .shot {
+                display: block;
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+                box-shadow: 0 0 0 1px #3a2a1e,0 24px 50px rgba(0,0,0,.7)
+            }
+
+            /* modes */
+            .modes {
+                display: grid;
+                gap: 64px
+            }
+
+            .mode {
+                display: grid;
+                grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+                gap: 48px;
+                align-items: center
+            }
+
+            .mode.flip {
+                grid-template-columns: minmax(0,5fr) minmax(0,7fr)
+            }
+
+            .mode.flip .shot {
+                order: 2
+            }
+
+            .mode h3 {
+                font-weight: 600;
+                font-size: 30px;
+                letter-spacing: .1em;
+                color: var(--copper);
+                margin: 0 0 10px
+            }
+
+            .mode p {
+                margin: 0 0 12px;
+                color: #d4c9b4
+            }
+
+            .mode ul {
+                margin: 0;
+                padding-left: 20px;
+                color: var(--ash);
+                font-size: 17px
+            }
+
+            .mode li {
+                margin: 4px 0
+            }
+
+            /* the medal rack: every rank, in order */
+            .rack {
+                position: relative;
+                border-radius: 14px;
+                padding: 26px 0 18px;
+                background: repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),linear-gradient(180deg,#1a0d0f,#120809);
+                box-shadow: inset 0 0 0 1.5px #4a2a1c,inset 0 10px 30px rgba(0,0,0,.7),0 20px 40px rgba(0,0,0,.5)
+            }
+
+            .rail {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                padding: 4px 26px 14px;
+                scroll-snap-type: x proximity;
+                scrollbar-width: thin;
+                scrollbar-color: #8a5228 transparent
+            }
+
+            .medal {
+                flex: 0 0 112px;
+                scroll-snap-align: start;
+                text-align: center;
+                padding: 8px 4px 10px;
+                border-radius: 10px
+            }
+
+            .medal i {
+                display: block;
+                width: 72px;
+                height: 72px;
+                margin: 0 auto 8px;
+                background: url(assets/ranks.webp) no-repeat;
+                background-size: auto 72px;
+                filter: drop-shadow(0 4px 5px #000)
+            }
+
+            .medal b {
+                display: block;
+                font-weight: 600;
+                font-size: 14.5px;
+                line-height: 1.2;
+                color: var(--bone);
+                min-height: 35px
+            }
+
+            .medal small {
+                display: block;
+                font-size: 13.5px;
+                color: #c79a63;
+                margin-top: 3px
+            }
+
+            .medal.tier {
+                position: relative
+            }
+
+            .rack-key {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px 26px;
+                padding: 6px 26px 0;
+                font-size: 15px;
+                color: var(--ash)
+            }
+
+            .rack-key b {
+                color: var(--copper);
+                font-weight: 600
+            }
+
+            /* leaderboard */
+            .board {
+                margin-top: 44px;
+                display: grid;
+                grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+                gap: 48px;
+                align-items: start
+            }
+
+            .board h3 {
+                font-weight: 600;
+                font-size: 30px;
+                letter-spacing: .1em;
+                color: var(--copper);
+                margin: 0 0 10px
+            }
+
+            .board p {
+                color: #d4c9b4;
+                margin: 0 0 12px
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 17px
+            }
+
+            th {
+                font-weight: 500;
+                font-size: 14px;
+                color: var(--ash);
+                text-align: left;
+                padding: 0 10px 8px;
+                border-bottom: 1px solid #2c2e33
+            }
+
+            td {
+                padding: 9px 10px;
+                border-bottom: 1px solid #1f2125;
+                vertical-align: middle
+            }
+
+            td.n {
+                width: 44px;
+                color: var(--ash)
+            }
+
+            tr:nth-child(1) td.n {
+                color: #f0c766
+            }
+
+            tr:nth-child(2) td.n {
+                color: #cfd3d8
+            }
+
+            tr:nth-child(3) td.n {
+                color: #c8875a
+            }
+
+            td.p {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-weight: 600;
+                letter-spacing: .04em
+            }
+
+            td.p i {
+                flex: none;
+                width: 30px;
+                height: 30px;
+                background: url(assets/ranks.webp) no-repeat;
+                background-size: auto 30px
+            }
+
+            td.m {
+                text-align: right;
+                color: var(--copper);
+                font-weight: 600
+            }
+
+            td.r {
+                color: var(--ash);
+                font-size: 15px
+            }
+
+            .ttl {
+                display: inline-block;
+                padding: 1px 8px;
+                border-radius: 999px;
+                font-size: 12px;
+                letter-spacing: .08em;
+                color: var(--c,#e2a874);
+                border: 1.5px solid var(--c,#e2a874)
+            }
+
+            .empty {
+                color: var(--ash);
+                font-size: 17px;
+                padding: 16px 10px
+            }
+
+            /* install */
+            .install {
+                display: grid;
+                grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+                gap: 48px
+            }
+
+            .how {
+                counter-reset: h;
+                list-style: none;
+                padding: 0;
+                margin: 0
+            }
+
+            .how li {
+                counter-increment: h;
+                position: relative;
+                padding: 0 0 18px 52px
+            }
+
+            .how li::before {
+                content: counter(h);
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                font-weight: 600;
+                color: var(--copper);
+                box-shadow: 0 0 0 1.5px #6d4a30;
+                background: #17181b
+            }
+
+            .how b {
+                color: var(--bone)
+            }
+
+            .how span {
+                color: var(--ash);
+                font-size: 17px
+            }
+
+            .side {
+                border-left: 2px solid #3a2a1e;
+                padding-left: 28px;
+                color: #d4c9b4
+            }
+
+            .side h3 {
+                margin: 0 0 6px;
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--copper)
+            }
+
+            .side p {
+                margin: 0 0 18px
+            }
+
+            @media (max-width: 860px) {
+                .loop,.mode,.mode.flip,.board,.install {
+                    grid-template-columns:1fr;
+                    gap: 28px
+                }
+
+                .mode.flip .shot {
+                    order: 0
+                }
+
+                .side {
+                    border-left: 0;
+                    padding-left: 0;
+                    border-top: 2px solid #3a2a1e;
+                    padding-top: 20px
+                }
+
+                section {
+                    padding-top: 70px
+                }
+
+                .frame {
+                    inset: 6px;
+                    border-width: 20px 22px 18px 21px
+                }
+            }
+
+            @media (max-width: 560px) {
+                .pill {
+                    font-size:17px;
+                    padding: 13px 34px;
+                    letter-spacing: .08em
+                }
+
+                .ctas {
+                    gap: 18px
+                }
+
+                td.r,th:nth-child(3) {
+                    display: none
+                }
+
+                td.p .ttl {
+                    display: none
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="hero">
+            <div class="frame" aria-hidden="true"></div>
+            <div class="embers" id="embers" aria-hidden="true"></div>
+            <div class="hero-in">
+                <h1>Feel The Wrath</h1>
+                <img class="hero-title" src="assets/title.webp" width="525" height="287" alt="Feel The Wrath">
+                <p class="tag">Build your arsenal, fight real players, and climb from Private to General of the Army.</p>
+                <div class="ctas">
+                    <a class="pill" href="https://aces22378-dev.itch.io/feel-the-wrath">Buy for $2.50</a>
+                </div>
+                <p class="meta" id="meta">For Windows 10 and 11. Pay once, and every update is free.</p>
+            </div>
+        </header>
+        <main>
+            <section class="wrap" id="loop">
+                <h2 class="title">THE ARSENAL</h2>
+                <div class="rule"></div>
+                <div class="loop">
+                    <div>
+                        <p class="lede">You start with one rusty pistol. Everything else, more than 100 weapons and items, is earned.</p>
+                        <ol class="steps">
+                            <li>
+                                <b>Research</b>
+                                <span>Spend RP to unlock weapons on the tech tree, tier by tier.</span>
+                            </li>
+                            <li>
+                                <b>Buy</b>
+                                <span>Pay coins to own what you've unlocked. The Premium arsenal only takes Silver Wraths.</span>
+                            </li>
+                            <li>
+                                <b>Equip</b>
+                                <span>Carry five weapons and four utility items: grenades, sabers, medkits and more.</span>
+                            </li>
+                            <li>
+                                <b>Fight</b>
+                                <span>Win matches to earn the coins, RP and Silver Wraths for your next upgrade.</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <img class="shot" src="assets/shot-tech.webp" width="1392" height="752" loading="lazy" alt="The tech tree, with tiers of rifles, shotguns and a Premium row">
+                </div>
+            </section>
+            <section class="wrap" id="modes">
+                <h2 class="title">THE FIGHT</h2>
+                <div class="rule"></div>
+                <div class="modes">
+                    <div class="mode">
+                        <img class="shot" src="assets/shot-solo.webp" width="1392" height="752" loading="lazy" alt="A solo match on Hard, surrounded by enemies">
+                        <div>
+                            <h3>Solo waves</h3>
+                            <p>Hold out against waves of enemies on Easy, Normal or Hard. Clear a wave and you patch up a little before the next one.</p>
+                            <ul>
+                                <li>Seven waves per run on Hard</li>
+                                <li>Coins and RP for every run</li>
+                                <li>Good for learning a new gun</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mode flip">
+                        <img class="shot" src="assets/shot-pvp.webp" width="1392" height="752" loading="lazy" alt="A live 1v1 match, trading shots between the pillars">
+                        <div>
+                            <h3>Live 1v1</h3>
+                            <p>Quick Match pairs you with a real player. First to three kills wins, and only PvP wins pay out Silver Wraths.</p>
+                            <ul>
+                                <li>Ranked: every public match moves your Merit</li>
+                                <li>Private lobbies: share a six-character code with a friend</li>
+                                <li>No pausing — leaving counts as a forfeit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="wrap" id="ranks">
+                <h2 class="title">THE RANKS</h2>
+                <div class="rule"></div>
+                <p class="lede">Twenty-nine ranks, inspired by the U.S. Army. Win public matches to earn Merit; beat someone ranked above you and you earn more.</p>
+                <div class="rack">
+                    <ol class="rail" tabindex="0" aria-label="All ranks, lowest to highest" style="list-style:none;margin:0">
+                        <li class="medal" title="Private — 0 Merit">
+                            <i style="background-position:0px 0" role="img" aria-label="Private insignia"></i>
+                            <b>Private</b>
+                            <small>0 Merit</small>
+                        </li>
+                        <li class="medal" title="Private Second Class — 40 Merit">
+                            <i style="background-position:-72px 0" role="img" aria-label="Private Second Class insignia"></i>
+                            <b>Private Second Class</b>
+                            <small>40 Merit</small>
+                        </li>
+                        <li class="medal" title="Private First Class — 90 Merit">
+                            <i style="background-position:-144px 0" role="img" aria-label="Private First Class insignia"></i>
+                            <b>Private First Class</b>
+                            <small>90 Merit</small>
+                        </li>
+                        <li class="medal" title="Specialist — 150 Merit">
+                            <i style="background-position:-216px 0" role="img" aria-label="Specialist insignia"></i>
+                            <b>Specialist</b>
+                            <small>150 Merit</small>
+                        </li>
+                        <li class="medal" title="Corporal — 220 Merit">
+                            <i style="background-position:-288px 0" role="img" aria-label="Corporal insignia"></i>
+                            <b>Corporal</b>
+                            <small>220 Merit</small>
+                        </li>
+                        <li class="medal" title="Sergeant — 300 Merit">
+                            <i style="background-position:-360px 0" role="img" aria-label="Sergeant insignia"></i>
+                            <b>Sergeant</b>
+                            <small>300 Merit</small>
+                        </li>
+                        <li class="medal" title="Staff Sergeant — 390 Merit">
+                            <i style="background-position:-432px 0" role="img" aria-label="Staff Sergeant insignia"></i>
+                            <b>Staff Sergeant</b>
+                            <small>390 Merit</small>
+                        </li>
+                        <li class="medal" title="Sergeant First Class — 490 Merit">
+                            <i style="background-position:-504px 0" role="img" aria-label="Sergeant First Class insignia"></i>
+                            <b>Sergeant First Class</b>
+                            <small>490 Merit</small>
+                        </li>
+                        <li class="medal" title="Master Sergeant — 600 Merit">
+                            <i style="background-position:-576px 0" role="img" aria-label="Master Sergeant insignia"></i>
+                            <b>Master Sergeant</b>
+                            <small>600 Merit</small>
+                        </li>
+                        <li class="medal" title="First Sergeant — 720 Merit">
+                            <i style="background-position:-648px 0" role="img" aria-label="First Sergeant insignia"></i>
+                            <b>First Sergeant</b>
+                            <small>720 Merit</small>
+                        </li>
+                        <li class="medal" title="Sergeant Major — 850 Merit">
+                            <i style="background-position:-720px 0" role="img" aria-label="Sergeant Major insignia"></i>
+                            <b>Sergeant Major</b>
+                            <small>850 Merit</small>
+                        </li>
+                        <li class="medal" title="Command Sergeant Major — 990 Merit">
+                            <i style="background-position:-792px 0" role="img" aria-label="Command Sergeant Major insignia"></i>
+                            <b>Command Sergeant Major</b>
+                            <small>990 Merit</small>
+                        </li>
+                        <li class="medal" title="Sergeant Major of the Army — 1,140 Merit">
+                            <i style="background-position:-864px 0" role="img" aria-label="Sergeant Major of the Army insignia"></i>
+                            <b>Sergeant Major of the Army</b>
+                            <small>1,140 Merit</small>
+                        </li>
+                        <li class="medal" title="Warrant Officer 1 — 1,300 Merit">
+                            <i style="background-position:-936px 0" role="img" aria-label="Warrant Officer 1 insignia"></i>
+                            <b>Warrant Officer 1</b>
+                            <small>1,300 Merit</small>
+                        </li>
+                        <li class="medal" title="Chief Warrant Officer 2 — 1,470 Merit">
+                            <i style="background-position:-1008px 0" role="img" aria-label="Chief Warrant Officer 2 insignia"></i>
+                            <b>Chief Warrant Officer 2</b>
+                            <small>1,470 Merit</small>
+                        </li>
+                        <li class="medal" title="Chief Warrant Officer 3 — 1,650 Merit">
+                            <i style="background-position:-1080px 0" role="img" aria-label="Chief Warrant Officer 3 insignia"></i>
+                            <b>Chief Warrant Officer 3</b>
+                            <small>1,650 Merit</small>
+                        </li>
+                        <li class="medal" title="Chief Warrant Officer 4 — 1,840 Merit">
+                            <i style="background-position:-1152px 0" role="img" aria-label="Chief Warrant Officer 4 insignia"></i>
+                            <b>Chief Warrant Officer 4</b>
+                            <small>1,840 Merit</small>
+                        </li>
+                        <li class="medal" title="Chief Warrant Officer 5 — 2,040 Merit">
+                            <i style="background-position:-1224px 0" role="img" aria-label="Chief Warrant Officer 5 insignia"></i>
+                            <b>Chief Warrant Officer 5</b>
+                            <small>2,040 Merit</small>
+                        </li>
+                        <li class="medal" title="Second Lieutenant — 2,250 Merit">
+                            <i style="background-position:-1296px 0" role="img" aria-label="Second Lieutenant insignia"></i>
+                            <b>Second Lieutenant</b>
+                            <small>2,250 Merit</small>
+                        </li>
+                        <li class="medal" title="First Lieutenant — 2,470 Merit">
+                            <i style="background-position:-1368px 0" role="img" aria-label="First Lieutenant insignia"></i>
+                            <b>First Lieutenant</b>
+                            <small>2,470 Merit</small>
+                        </li>
+                        <li class="medal" title="Captain — 2,700 Merit">
+                            <i style="background-position:-1440px 0" role="img" aria-label="Captain insignia"></i>
+                            <b>Captain</b>
+                            <small>2,700 Merit</small>
+                        </li>
+                        <li class="medal" title="Major — 2,940 Merit">
+                            <i style="background-position:-1512px 0" role="img" aria-label="Major insignia"></i>
+                            <b>Major</b>
+                            <small>2,940 Merit</small>
+                        </li>
+                        <li class="medal" title="Lieutenant Colonel — 3,190 Merit">
+                            <i style="background-position:-1584px 0" role="img" aria-label="Lieutenant Colonel insignia"></i>
+                            <b>Lieutenant Colonel</b>
+                            <small>3,190 Merit</small>
+                        </li>
+                        <li class="medal" title="Colonel — 3,450 Merit">
+                            <i style="background-position:-1656px 0" role="img" aria-label="Colonel insignia"></i>
+                            <b>Colonel</b>
+                            <small>3,450 Merit</small>
+                        </li>
+                        <li class="medal" title="Brigadier General — 3,720 Merit">
+                            <i style="background-position:-1728px 0" role="img" aria-label="Brigadier General insignia"></i>
+                            <b>Brigadier General</b>
+                            <small>3,720 Merit</small>
+                        </li>
+                        <li class="medal" title="Major General — 4,000 Merit">
+                            <i style="background-position:-1800px 0" role="img" aria-label="Major General insignia"></i>
+                            <b>Major General</b>
+                            <small>4,000 Merit</small>
+                        </li>
+                        <li class="medal" title="Lieutenant General — 4,300 Merit">
+                            <i style="background-position:-1872px 0" role="img" aria-label="Lieutenant General insignia"></i>
+                            <b>Lieutenant General</b>
+                            <small>4,300 Merit</small>
+                        </li>
+                        <li class="medal" title="General — 4,620 Merit">
+                            <i style="background-position:-1944px 0" role="img" aria-label="General insignia"></i>
+                            <b>General</b>
+                            <small>4,620 Merit</small>
+                        </li>
+                        <li class="medal" title="General of the Army — 5,000 Merit">
+                            <i style="background-position:-2016px 0" role="img" aria-label="General of the Army insignia"></i>
+                            <b>General of the Army</b>
+                            <small>5,000 Merit</small>
+                        </li>
+                    </ol>
+                    <div class="rack-key">
+                        <span>
+                            <b>Enlisted</b> Private to Sergeant Major of the Army
+                        </span>
+                        <span>
+                            <b>Warrant officers</b> WO1 to CW5
+                        </span>
+                        <span>
+                            <b>Officers</b> Second Lieutenant to General of the Army
+                        </span>
+                    </div>
+                </div>
+                <div class="board">
+                    <div>
+                        <h3>Top ten</h3>
+                        <p>Live from the game server. Titles show staff and special players.</p>
+                        <p>
+                            <a href="https://aces22378-dev.itch.io/feel-the-wrath">Get the game</a> to get on the board.
+                        </p>
+                    </div>
+                    <table aria-live="polite">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Player</th>
+                                <th>Rank</th>
+                                <th style="text-align:right">Merit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lb">
+                            <tr>
+                                <td colspan="4" class="empty">Loading the leaderboard…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="wrap" id="install">
+                <h2 class="title">GET THE GAME</h2>
+                <div class="rule"></div>
+                <div class="install">
+                    <ol class="how">
+                        <li>
+                            <b>Buy it on itch.io.</b>
+                            <br>
+                            <span>
+                                <a href="https://aces22378-dev.itch.io/feel-the-wrath">$2.50</a>, paid once. You don't need an itch.io account: pay as a guest and the download link is emailed to you.
+                            </span>
+                        </li>
+                        <li>
+                            <b>Run it.</b>
+                            <br>
+                            <span>Windows may say “Windows protected your PC” because the game isn't code-signed yet. Choose More info, then Run anyway.</span>
+                        </li>
+                        <li>
+                            <b>Make an account.</b>
+                            <br>
+                            <span>Pick a username and password. Add an email if you want to be able to reset your password.</span>
+                        </li>
+                        <li>
+                            <b>Play.</b>
+                            <br>
+                            <span>The game updates itself. When a new version is out, you'll be asked to update before playing online.</span>
+                        </li>
+                    </ol>
+                    <aside class="side">
+                        <h3>Price</h3>
+                        <p>$2.50, once. Updates install themselves and never cost extra.</p>
+                        <h3>Requirements</h3>
+                        <p>Windows 10 or 11 (64-bit) and an internet connection, since accounts and PvP live online.</p>
+                        <h3>Need help?</h3>
+                        <p>
+                            Ask in our <a href="https://discord.gg/zEzJUzzAPj">Discord</a>.
+                        </p>
+                    </aside>
+                </div>
+            </section>
+        </main>
+        <script>
+            ( () => {
+                const RANKS = [0, 40, 90, 150, 220, 300, 390, 490, 600, 720, 850, 990, 1140, 1300, 1470, 1650, 1840, 2040, 2250, 2470, 2700, 2940, 3190, 3450, 3720, 4000, 4300, 4620, 5000]
+                  , NAMES = ["Private", "Private Second Class", "Private First Class", "Specialist", "Corporal", "Sergeant", "Staff Sergeant", "Sergeant First Class", "Master Sergeant", "First Sergeant", "Sergeant Major", "Command Sergeant Major", "Sergeant Major of the Army", "Warrant Officer 1", "Chief Warrant Officer 2", "Chief Warrant Officer 3", "Chief Warrant Officer 4", "Chief Warrant Officer 5", "Second Lieutenant", "First Lieutenant", "Captain", "Major", "Lieutenant Colonel", "Colonel", "Brigadier General", "Major General", "Lieutenant General", "General", "General of the Army"];
+                const rankOf = m => {
+                    let i = 0;
+                    while (i + 1 < RANKS.length && m >= RANKS[i + 1])
+                        i++;
+                    return i;
+                }
+                ;
+                // show the current version from GitHub releases
+                fetch('https://api.github.com/repos/Aces22378-Dev/Feel-The-Wrath/releases/latest').then(r => r.ok ? r.json() : null).then(rel => {
+                    if (!rel || !rel.tag_name)
+                        return;
+                    const m = document.getElementById('meta');
+                    m.innerHTML = 'Version <b></b> for Windows 10 and 11. Pay once, and every update is free.';
+                    m.querySelector('b').textContent = rel.tag_name.replace(/^v/, '');
+                }
+                ).catch( () => {}
+                );
+                // live top ten
+                const tb = document.getElementById('lb');
+                fetch('https://ftw-server.minecraftmobileexplorer.workers.dev/api/public/leaderboard').then(r => r.json()).then(d => {
+                    tb.innerHTML = '';
+                    if (!d.top || !d.top.length) {
+                        tb.innerHTML = '<tr><td colspan="4" class="empty">No ranked matches yet. Be the first.</td></tr>';
+                        return;
+                    }
+                    d.top.forEach( (p, n) => {
+                        const i = rankOf(p.merit)
+                          , tr = document.createElement('tr');
+                        const td = (c, t) => {
+                            const e = document.createElement('td');
+                            e.className = c;
+                            if (t != null)
+                                e.textContent = t;
+                            tr.appendChild(e);
+                            return e;
+                        }
+                        ;
+                        td('n', n + 1);
+                        const who = td('p');
+                        const ic = document.createElement('i');
+                        ic.style.backgroundPosition = (-i * 30) + 'px 0';
+                        ic.title = NAMES[i];
+                        const nm = document.createElement('span');
+                        nm.textContent = p.username;
+                        who.append(ic, nm);
+                        if (p.title) {
+                            const t = document.createElement('span');
+                            t.className = 'ttl';
+                            t.textContent = p.title;
+                            if (/^#[0-9a-f]{6}$/i.test(p.color || ''))
+                                t.style.setProperty('--c', p.color);
+                            who.appendChild(t);
+                        }
+                        td('r', NAMES[i]);
+                        td('m', p.merit.toLocaleString('en-US'));
+                        tb.appendChild(tr);
+                    }
+                    );
+                }
+                ).catch( () => {
+                    tb.innerHTML = '<tr><td colspan="4" class="empty">The leaderboard couldn\'t load. Try refreshing.</td></tr>';
+                }
+                );
+                // embers, once, quietly
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    const box = document.getElementById('embers');
+                    for (let k = 0; k < 22; k++) {
+                        const e = document.createElement('i');
+                        e.style.left = Math.random() * 100 + '%';
+                        e.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+                        e.style.animationDuration = (7 + Math.random() * 8) + 's';
+                        e.style.animationDelay = (-Math.random() * 15) + 's';
+                        box.appendChild(e);
+                    }
+                }
+            }
+            )();
+        </script>
+        <footer>
+            <div class="wrap">
+                <div class="cols">
+                    <div>
+                        <h4>Lead developer & founder</h4>
+                        <p>Aces</p>
+                    </div>
+                    <div>
+                        <h4>Artists</h4>
+                        <p>5yvalia, gabl18, jestan, Kipperfalcon, timirytochca93, zerie</p>
+                    </div>
+                    <div>
+                        <h4>Music</h4>
+                        <p>yd, kindland, pauliuw, Écrivain</p>
+                    </div>
+                    <div>
+                        <h4>Sound effects</h4>
+                        <p>qubodup, Mobeyee Sounds, vdsounds</p>
+                    </div>
+                </div>
+                <div class="legal">
+                    <span>
+                        © 2026 <a href="https://steelshot-games.github.io">Steelshot Games</a>
+                    </span>
+                    <a href="privacy.html">Privacy policy</a>
+                    <a href="https://discord.gg/zEzJUzzAPj">Discord</a>
+                    <a href="https://aces22378-dev.itch.io/feel-the-wrath">itch.io</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
