@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Feel The Wrath</title>
+<meta name="description" content="What Feel The Wrath stores about you, and what you can do about it.">
+<meta property="og:title" content="Privacy policy — Feel The Wrath">
+<meta property="og:description" content="What Feel The Wrath stores about you, and what you can do about it.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0c0d0f">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+@font-face{font-family:"FTW Serif";font-weight:500;font-display:swap;src:url(assets/ftw-serif-500.woff2) format("woff2")}
+@font-face{font-family:"FTW Serif";font-weight:600;font-display:swap;src:url(assets/ftw-serif-600.woff2) format("woff2")}
+:root{--pit:#0c0d0f;--steel:#1b1d20;--plate:#2a2c30;--rim:#5a4128;--copper:#e2a874;--forge:#f08a1c;--blood:#7a1016;--bone:#efe6da;--ash:#9a9da2}
+*{box-sizing:border-box}
+html{background:var(--pit);color:var(--bone);font:500 19px/1.6 "FTW Serif","Cormorant Garamond",Garamond,Georgia,serif;font-variant-numeric:lining-nums}
+body{margin:0}
+a{color:var(--copper);text-underline-offset:3px}
+a:hover{color:#ffd9b0}
+:focus-visible{outline:2px solid var(--forge);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.title{font-weight:600;font-size:clamp(34px,5vw,54px);letter-spacing:.28em;line-height:1.1;color:var(--copper);margin:0 0 6px;text-shadow:0 0 22px rgba(255,140,60,.22)}
+.rule{height:1.5px;background:linear-gradient(90deg,var(--copper),rgba(226,168,116,0));max-width:420px;margin:14px 0 26px;position:relative}
+.rule::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;background:var(--copper);transform:translate(-2px,-50%) rotate(45deg)}
+/* riveted pill buttons, as in the game */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;position:relative;padding:15px 46px;border-radius:999px;text-decoration:none;
+  color:var(--bone);font-weight:600;font-size:21px;letter-spacing:.14em;background:linear-gradient(180deg,#2a2b2e 0%,#141517 55%,#0e0f11 100%);
+  box-shadow:0 0 0 5px rgba(8,8,9,.95),0 0 0 6.5px #b8764a,0 0 18px 6px rgba(255,140,50,.18),0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:box-shadow .18s ease,color .18s ease,transform .12s ease}
+.pill::before,.pill::after{content:"";position:absolute;top:50%;width:6px;height:6px;border-radius:50%;background:#8c8f94;transform:translateY(-50%)}
+.pill::before{left:20px}.pill::after{right:20px}
+.pill:hover,.pill:focus-visible{color:#ffd9b0;outline:none;transform:translateY(-1px);
+  box-shadow:0 0 0 5px rgba(8,8,9,.95),0 0 0 6.5px #e2a874,0 0 30px 8px rgba(255,140,50,.45),0 10px 20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.pill.quiet{font-size:18px;padding:12px 36px;box-shadow:0 0 0 1.5px #5a4128,0 8px 16px rgba(0,0,0,.6)}
+.pill.quiet::before,.pill.quiet::after{background:#55585d}
+.pill.quiet:hover,.pill.quiet:focus-visible{box-shadow:0 0 0 1.5px #e2a874,0 0 20px 4px rgba(255,140,50,.25)}
+footer{border-top:1px solid #23252a;margin-top:40px;padding:44px 0 56px;color:var(--ash);font-size:16px}
+footer .cols{display:flex;flex-wrap:wrap;gap:28px 54px}
+footer h4{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--copper);letter-spacing:.08em}
+footer p{margin:0}
+footer .legal{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.top{padding:28px 0 0}.top a{text-decoration:none;font-weight:600;letter-spacing:.12em}
+.doc{max-width:72ch;padding:40px 0 20px}
+.doc h3{font-size:clamp(30px,4vw,44px);font-weight:600;letter-spacing:.2em;color:var(--copper);margin:0 0 6px}
+.doc h4{font-size:24px;font-weight:600;color:var(--copper);margin:34px 0 6px}
+.doc p,.doc li{color:#d9cdb6}.doc ul{padding-left:22px}.doc b{color:var(--bone);font-weight:600}
+.pp-upd{color:var(--ash);font-size:16px}
+
+</style>
+</head>
+<body>
+<div class="wrap top"><a href="index.html">Feel The Wrath</a></div>
+<main class="wrap doc">
+<h3>PRIVACY POLICY</h3>
+<p class="pp-upd">Feel The Wrath · Steelshot Games · Last updated November 29, 2026</p>
+<p>This explains what Feel The Wrath ("the game") stores about you, why, and what you can do about it.</p>
+<h4>What we store</h4>
+<ul>
+<li><b>Account:</b> your username and your password. Passwords are never stored as text — only a salted, one-way hash (PBKDF2).</li>
+<li><b>Recovery email (optional):</b> only if you add one. It is used for one thing: sending you a code to reset your password.</li>
+<li><b>Game progress:</b> coins, research points, Silver Wraths, researched / owned / equipped weapons, your character, and codes you've redeemed.</li>
+<li><b>PvP and ranked:</b> match results (who played, who won, when), your Merit, wins, losses and any title you have.</li>
+<li><b>Login sessions:</b> a login token so you stay signed in (stored on the server only as a hash).</li>
+<li><b>On your device only:</b> settings (volume, keys, video) are saved locally and never sent to us.</li>
+</ul>
+<h4>What other players can see</h4>
+<p>Your username, character, rank, Merit, win/loss record and title can appear on the leaderboard, in lobbies and in matches.</p>
+<h4>Services we use</h4>
+<ul>
+<li><b>Cloudflare</b> runs the game server and database. Like any web service it handles your IP address to deliver traffic and block abuse.</li>
+<li><b>EmailJS</b> and <b>Gmail</b> deliver password reset emails from feelthewrath.dev@gmail.com (only if you added an email).</li>
+<li><b>GitHub</b> hosts desktop updates; the desktop app checks it for new versions.</li>
+<li><b>Discord</b> (desktop app only): if Discord is open, the game shows what you're playing on your Discord profile using Rich Presence.</li>
+</ul>
+<p>We don't sell your data, show ads, or send marketing email.</p>
+<h4>How long we keep it</h4>
+<p>Until you delete your account. <b>Settings → DATA → Delete Account</b> permanently removes your account, progress, rank, title and email. Past match results may remain, but no longer linked to a username.</p>
+<h4>Children</h4>
+<p>The game isn't meant for children under 13. If you're under 13, don't create an account.</p>
+<h4>Your choices</h4>
+<ul><li>Add, change or remove your recovery email in <b>Settings → DATA</b>.</li><li>Delete your account at any time in <b>Settings → DATA</b>.</li>
+<li>Ask us about your data or this policy on our Discord: <b>discord.gg/zEzJUzzAPj</b></li></ul>
+<h4>Changes</h4>
+<p>If this policy changes, the date at the top changes too. Big changes will be announced in the game or on our Discord.</p>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols"><div><h4>Lead developer & founder</h4><p>Aces</p></div><div><h4>Artists</h4><p>5yvalia, gabl18, jestan, Kipperfalcon, timirytochca93, zerie</p></div><div><h4>Music</h4><p>yd, kindland, pauliuw, Écrivain</p></div><div><h4>Sound effects</h4><p>qubodup, Mobeyee Sounds, vdsounds</p></div></div>
+    <div class="legal">
+      <span>© 2026 <a href="https://steelshot-games.github.io">Steelshot Games</a></span>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="https://discord.gg/zEzJUzzAPj">Discord</a>
+      <a href="https://aces22378-dev.itch.io/feel-the-wrath">itch.io</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
